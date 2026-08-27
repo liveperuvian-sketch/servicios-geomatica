@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Servicios en Geomática & Ingeniería</title>
 
 <style>
@@ -18,6 +19,8 @@ body{
 background:#f5f7fb;
 }
 
+/* CABECERA */
+
 header{
 background:#0b3b75;
 padding:18px;
@@ -30,13 +33,16 @@ box-shadow:0 3px 12px rgba(0,0,0,.20);
 header h2{
 text-align:center;
 color:white;
-font-size:34px;
+font-size:30px;
 }
+
+/* SLIDER */
 
 .slider{
 height:75vh;
 position:relative;
 overflow:hidden;
+background:#0b3b75;
 }
 
 .slide{
@@ -45,8 +51,10 @@ width:100%;
 height:100%;
 opacity:0;
 transition:1.5s;
-background-size:cover;
+background-size:contain;
+background-repeat:no-repeat;
 background-position:center;
+background-color:#0b3b75;
 }
 
 .slide.active{
@@ -57,7 +65,7 @@ opacity:1;
 position:absolute;
 width:100%;
 height:100%;
-background:rgba(0,0,0,.40);
+background:rgba(0,0,0,.35);
 z-index:2;
 }
 
@@ -73,14 +81,16 @@ color:white;
 }
 
 .hero h1{
-font-size:60px;
+font-size:55px;
 margin-bottom:20px;
-text-shadow:2px 2px 12px black;
+text-shadow:2px 2px 10px #000;
 }
 
 .hero p{
-font-size:24px;
+font-size:22px;
 }
+
+/* SECCIONES */
 
 section{
 padding:70px 8%;
@@ -88,20 +98,22 @@ padding:70px 8%;
 
 .titulo{
 text-align:center;
-font-size:42px;
+font-size:40px;
 color:#0b3b75;
-margin-bottom:35px;
+margin-bottom:30px;
 }
 
 .presentacion{
 background:white;
 padding:35px;
 border-radius:20px;
-box-shadow:0 5px 20px rgba(0,0,0,.12);
+box-shadow:0 5px 18px rgba(0,0,0,.12);
 line-height:1.8;
 font-size:20px;
 text-align:center;
 }
+
+/* SERVICIOS */
 
 .servicios{
 display:grid;
@@ -113,12 +125,12 @@ gap:20px;
 background:white;
 padding:25px;
 border-radius:18px;
-box-shadow:0 5px 15px rgba(0,0,0,.10);
+box-shadow:0 5px 15px rgba(0,0,0,.12);
 transition:.3s;
 }
 
 .card:hover{
-transform:translateY(-6px);
+transform:translateY(-5px);
 }
 
 .card h3{
@@ -126,10 +138,12 @@ color:#0b3b75;
 margin-bottom:10px;
 }
 
+/* GALERIA */
+
 .galeria{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:25px;
+gap:20px;
 }
 
 .galeria img{
@@ -144,6 +158,8 @@ transition:.3s;
 transform:scale(1.03);
 }
 
+/* CONTACTO */
+
 .contacto{
 background:#0b3b75;
 color:white;
@@ -152,10 +168,16 @@ border-radius:20px;
 text-align:center;
 }
 
-.contacto p{
-margin:10px 0;
-font-size:22px;
+.contacto h2{
+margin-bottom:15px;
 }
+
+.contacto p{
+font-size:20px;
+margin:10px 0;
+}
+
+/* FOOTER */
 
 footer{
 background:#111;
@@ -163,6 +185,8 @@ color:white;
 text-align:center;
 padding:20px;
 }
+
+/* WHATSAPP */
 
 .whatsapp{
 position:fixed;
@@ -178,12 +202,15 @@ justify-content:center;
 text-decoration:none;
 font-size:38px;
 box-shadow:0 5px 15px rgba(0,0,0,.25);
+z-index:999;
 }
 
-@media(max-width:768px){
+/* TABLET */
+
+@media screen and (max-width:1024px){
 
 .hero h1{
-font-size:34px;
+font-size:40px;
 }
 
 .hero p{
@@ -191,11 +218,87 @@ font-size:18px;
 }
 
 .slider{
-height:60vh;
+height:65vh;
+}
+
+}
+
+/* CELULAR */
+
+@media screen and (max-width:768px){
+
+header h2{
+font-size:20px;
+}
+
+.slider{
+height:50vh;
+}
+
+.hero{
+width:95%;
+}
+
+.hero h1{
+font-size:28px;
+line-height:1.2;
+}
+
+.hero p{
+font-size:15px;
+}
+
+section{
+padding:40px 5%;
 }
 
 .titulo{
-font-size:32px;
+font-size:28px;
+}
+
+.presentacion{
+padding:20px;
+font-size:16px;
+}
+
+.servicios{
+grid-template-columns:1fr;
+}
+
+.galeria{
+grid-template-columns:1fr;
+}
+
+.contacto p{
+font-size:16px;
+}
+
+.whatsapp{
+width:60px;
+height:60px;
+font-size:28px;
+}
+
+}
+
+/* CELULAR PEQUEÑO */
+
+@media screen and (max-width:480px){
+
+.hero h1{
+font-size:22px;
+}
+
+.hero p{
+font-size:13px;
+}
+
+.slider{
+height:45vh;
+}
+
+header h2{
+font-size:16px;
 }
 
 }
@@ -208,6 +311,8 @@ font-size:32px;
 <header>
 <h2>📡 Servicios en Geomática & Ingeniería</h2>
 </header>
+
+<!-- SLIDER -->
 
 <div class="slider">
 
@@ -245,6 +350,8 @@ Topografía • GNSS • Geodesia • Cartografía • GIS • Fotogrametría UA
 
 </div>
 
+<!-- PRESENTACION -->
+
 <section>
 
 <h2 class="titulo">Bienvenido</h2>
@@ -253,8 +360,8 @@ Topografía • GNSS • Geodesia • Cartografía • GIS • Fotogrametría UA
 
 Hola, soy <b>Efraín Chuquizuta Ccente</b>.
 
-Brindo servicios especializados en Topografía,
-Geomática, Procesamiento GNSS, Cartografía Digital,
+Brindo servicios especializados en Topografía, Geomática,
+Procesamiento GNSS, Cartografía Digital,
 Sistemas de Información Geográfica (GIS),
 Georreferenciación y Fotogrametría UAV.
 
@@ -263,6 +370,8 @@ Atendemos proyectos en todo el territorio nacional.
 </div>
 
 </section>
+
+<!-- SERVICIOS -->
 
 <section>
 
@@ -304,6 +413,8 @@ Atendemos proyectos en todo el territorio nacional.
 
 </section>
 
+<!-- GALERIA -->
+
 <section>
 
 <h2 class="titulo">Galería de Experiencia en Campo</h2>
@@ -312,13 +423,17 @@ Atendemos proyectos en todo el territorio nacional.
 
 <img src="GNSS.jpeg" alt="">
 <img src="DRON.jpeg" alt="">
-RTK.jpeg
-<img srceg
-<img srcpeg
-<img srcpeg
-CAMPO5.jpeg
+<img src="RTK.jpeg" alt="">
+CAMPO.jpeg
+<img 3.jpeg
+<img src="CAMPO4.jpeg" alt=".jpeg" alt="">
 <img src="CAMPO6.jpeg" alt="">
 
+</div>
+
+</section>
+
+<!-- CONTACTO -->
 
 <section>
 
