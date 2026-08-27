@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Servicios en Geomática & Ingeniería</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,Arial,sans-serif;
+}
+
+body{
+background:#f4f7fb;
+}
+
+header{
+background:#0b3b75;
+padding:20px;
+text-align:center;
+color:white;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.slider{
+height:70vh;
+position:relative;
+overflow:hidden;
+}
+
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+background-size:cover;
+background-position:center;
+opacity:0;
+transition:1.5s;
+}
+
+.slide.active{
+opacity:1;
+}
+
+.capa{
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.35);
+z-index:2;
+}
+
+.texto{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+color:white;
+z-index:3;
+width:90%;
+}
+
+.texto h1{
+font-size:55px;
+margin-bottom:15px;
+}
+
+.texto p{
+font-size:22px;
+}
+
+section{
+padding:60px 8%;
+}
+
+.titulo{
+font-size:40px;
+text-align:center;
+margin-bottom:30px;
+color:#0b3b75;
+}
+
+.presentacion{
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 4px 15px rgba(0,0,0,.15);
+line-height:1.8;
+text-align:center;
+}
+
+.servicios{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 4px 15px rgba(0,0,0,.12);
+}
+
+.card h3{
+color:#0b3b75;
+margin-bottom:10px;
+}
+
+.galeria{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.galeria img{
+width:100%;
+height:auto;
+border-radius:15px;
+box-shadow:0 4px 15px rgba(0,0,0,.2);
+}
+
+.contacto{
+background:#0b3b75;
+color:white;
+padding:40px;
+border-radius:15px;
+text-align:center;
+}
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+.whatsapp{
+position:fixed;
+right:20px;
+bottom:20px;
+width:70px;
+height:70px;
+background:#25D366;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+text-decoration:none;
+font-size:35px;
+}
+
+@media(max-width:768px){
+
+.texto h1{
+font-size:32px;
+}
+
+.texto p{
+font-size:16px;
+}
+
+.slider{
+height:55vh;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>📡 Servicios en Geomática & Ingeniería</h2>
+</header>
+
+<div class="slider">
+
+<div class="slide active" style="background-image:url('DEM.jpg');"></div>
+
+<div class="slide" style="background-image:url('ORTOFOTO.jpg');"></div>
+
+<div class="capa"></div>
+
+<div class="texto">
+<h1>SERVICIOS EN GEOMÁTICA & INGENIERÍA</h1>
+<p>Topografía • GNSS • Geodesia • Cartografía • GIS • Fotogrametría UAV</p>
+</div>
+
+</div>
+
+<section>
+
+<h2 class="titulo">Bienvenido</h2>
+
+<div class="presentacion">
+
+Hola, soy <b>Efraín Chuquizuta Ccente</b>.
+
+Brindo servicios de Topografía, Geomática,
+Procesamiento GNSS, GIS, Cartografía Digital,
+Georreferenciación y Fotogrametría con Drones
+para proyectos en todo el Perú.
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="titulo">Servicios</h2>
+
+<div class="servicios">
+
+<div class="card">
+<h3>📡 GNSS</h3>
+<p>Procesamiento estático y RTK.</p>
+</div>
+
+<div class="card">
+<h3>📐 Topografía</h3>
+<p>Levantamientos topográficos.</p>
+</div>
+
+<div class="card">
+<h3>🗺 GIS</h3>
+<p>Mapas y análisis espacial.</p>
+</div>
+
+<div class="card">
+<h3>🚁 Drones UAV</h3>
+<p>Fotogrametría y ortofotos.</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="titulo">Galería de Experiencia en Campo</h2>
+
+<div class="galeria">
+
+<img src="GNSS.jpeg" alt="">
+
+<img src="DRON.jpeg" alt=O.jpeg
+
+</div>
+
+</section>
+
+<section>
+
+<div class="contacto">
+
+<h2>Contacto</h2>
+
+<p>👤 Efraín Chuquizuta Ccente</p>
+
+<p>📞 912 616 564</p>
+
+<p>📍Cobertura Nacional • Servicios en Todo el Perú</p>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Servicios en Geomática & Ingeniería
+
+</footer>
+
+<a class="whatsapp" href="https://wa.me/51912616564">
+💬
+</a>
+
+<script>
+
+let slides = document.querySelectorAll('.slide');
+let actual = 0;
+
+setInterval(function(){
+
+slides[actual].classList.remove('active');
+
+actual++;
+
+if(actual >= slides.length){
+actual = 0;
+}
+
+slides[actual].classList.add('active');
+
+},4000);
+
+</script>
+
+</body>
+</html>
