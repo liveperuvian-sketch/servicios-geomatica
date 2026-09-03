@@ -3,489 +3,640 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Servicios de Ingeniería, Geomática & Arqueología</title>
 
-<title>Servicios en Geomática & Ingeniería</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+:root {
+  --primary: #0b3b75;
+  --primary-dark: #072549;
+  --accent: #00a8cc;
+  --bg-light: #f4f7fb;
+  --text: #2c3e50;
+  --text-muted: #62768e;
+}
 
 *{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Segoe UI',sans-serif;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Montserrat', sans-serif;
 }
 
 body{
-background:#f5f7fb;
+  background: var(--bg-light);
+  color: var(--text);
+  line-height: 1.6;
 }
 
-/* CABECERA */
-
-header{
-background:#0b3b75;
-padding:18px;
-position:sticky;
-top:0;
-z-index:1000;
-box-shadow:0 3px 12px rgba(0,0,0,.20);
+/* NAVEGACIÓN ESTILO GLOBAL MEDITERRÁNEA */
+header {
+  background: var(--primary);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
 }
 
-header h2{
-text-align:center;
-color:white;
-font-size:30px;
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 8%;
 }
 
-/* SLIDER */
-
-.slider{
-height:75vh;
-position:relative;
-overflow:hidden;
-background:#0b3b75;
+.logo {
+  color: white;
+  font-weight: 800;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.slide{
-position:absolute;
-width:100%;
-height:100%;
-opacity:0;
-transition:1.5s;
-background-size:contain;
-background-repeat:no-repeat;
-background-position:center;
-background-color:#0b3b75;
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 25px;
 }
 
-.slide.active{
-opacity:1;
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: color 0.3s;
+  cursor: pointer;
 }
 
-.capa{
-position:absolute;
-width:100%;
-height:100%;
-background:rgba(0,0,0,.35);
-z-index:2;
+nav a:hover {
+  color: var(--accent);
 }
 
-.hero{
-position:absolute;
-top:50%;
-left:50%;
-transform:translate(-50%,-50%);
-text-align:center;
-width:90%;
-z-index:3;
-color:white;
+/* MENÚ DESPLEGABLE (DROPDOWN) */
+.dropdown {
+  position: relative;
 }
 
-.hero h1{
-font-size:55px;
-margin-bottom:20px;
-text-shadow:2px 2px 10px #000;
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--primary);
+  min-width: 260px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
 }
 
-.hero p{
-font-size:22px;
+.dropdown:hover .dropdown-menu {
+  display: block;
 }
+
+.dropdown-menu a {
+  display: block;
+  padding: 12px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-size: 13px;
+}
+
+.dropdown-menu a:hover {
+  background: var(--accent);
+  color: white;
+}
+
+/* HERO SLIDER */
+.slider {
+  height: 75vh;
+  position: relative;
+  overflow: hidden;
+  background: var(--primary-dark);
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.2s ease-in-out;
+  background-size: cover;
+  background-position: center;
+}
+
+.slide.active { opacity: 1; }
+
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(11,59,117,0.65) 0%, rgba(7,37,73,0.85) 100%);
+  z-index: 2;
+}
+
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 90%;
+  max-width: 1000px;
+  z-index: 3;
+  color: white;
+}
+
+.hero-content h1 {
+  font-size: 46px;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  font-size: 18px;
+  margin-bottom: 25px;
+  color: #dbe7f5;
+}
+
+.btn-cta {
+  display: inline-block;
+  background: #25D366;
+  color: white;
+  padding: 14px 32px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(37,211,102,0.3);
+  transition: transform 0.3s;
+}
+
+.btn-cta:hover { transform: translateY(-3px); }
 
 /* SECCIONES */
+section { padding: 80px 8%; }
 
-section{
-padding:70px 8%;
+.titulo-seccion {
+  text-align: center;
+  margin-bottom: 40px;
 }
 
-.titulo{
-text-align:center;
-font-size:40px;
-color:#0b3b75;
-margin-bottom:30px;
+.titulo-seccion h2 {
+  font-size: 34px;
+  color: var(--primary);
+  font-weight: 800;
 }
 
-.presentacion{
-background:white;
-padding:35px;
-border-radius:20px;
-box-shadow:0 5px 18px rgba(0,0,0,.12);
-line-height:1.8;
-font-size:20px;
-text-align:center;
+.titulo-seccion .linea {
+  width: 60px;
+  height: 4px;
+  background: var(--accent);
+  margin: 10px auto 0;
+  border-radius: 2px;
 }
 
-/* SERVICIOS */
-
-.servicios{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:20px;
+/* EQUIPO MULTIDISCIPLINARIO */
+.equipo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
 }
 
-.card{
-background:white;
-padding:25px;
-border-radius:18px;
-box-shadow:0 5px 15px rgba(0,0,0,.12);
-transition:.3s;
+.equipo-card {
+  background: white;
+  padding: 25px 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  border-top: 4px solid var(--accent);
 }
 
-.card:hover{
-transform:translateY(-5px);
+.equipo-card .icon {
+  font-size: 36px;
+  margin-bottom: 10px;
 }
 
-.card h3{
-color:#0b3b75;
-margin-bottom:10px;
+.equipo-card h4 {
+  color: var(--primary);
+  font-weight: 700;
 }
 
-/* GALERIA */
-
-.galeria{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:20px;
+/* FILTROS Y TARJETAS DE SERVICIOS */
+.filtros {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
 }
 
-.galeria img{
-width:100%;
-height:auto;
-border-radius:18px;
-box-shadow:0 5px 15px rgba(0,0,0,.18);
-transition:.3s;
+.btn-filtro {
+  background: white;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
 }
 
-.galeria img:hover{
-transform:scale(1.03);
+.btn-filtro.active, .btn-filtro:hover {
+  background: var(--primary);
+  color: white;
 }
+
+.servicios-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.card-servicio {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 1px solid #e9eef5;
+}
+
+.card-servicio:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(11,59,117,0.12);
+}
+
+.card-body { padding: 30px; }
+
+.card-tag {
+  display: inline-block;
+  background: #e6f7fa;
+  color: var(--accent);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.card-servicio h3 {
+  color: var(--primary);
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.card-servicio ul {
+  list-style: none;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.card-servicio ul li {
+  margin-bottom: 8px;
+  position: relative;
+  padding-left: 18px;
+}
+
+.card-servicio ul li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+/* GALERÍA */
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.galeria-item {
+  height: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.galeria-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.galeria-item:hover img { transform: scale(1.08); }
 
 /* CONTACTO */
-
-.contacto{
-background:#0b3b75;
-color:white;
-padding:40px;
-border-radius:20px;
-text-align:center;
+.contacto-box {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  padding: 50px 40px;
+  border-radius: 16px;
+  text-align: center;
 }
 
-.contacto h2{
-margin-bottom:15px;
+footer {
+  background: #041224;
+  color: #8899a6;
+  text-align: center;
+  padding: 25px;
+  font-size: 14px;
 }
 
-.contacto p{
-font-size:20px;
-margin:10px 0;
+.whatsapp {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 60px;
+  height: 60px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  z-index: 999;
 }
 
-/* FOOTER */
+.whatsapp svg { width: 32px; height: 32px; fill: white; }
 
-footer{
-background:#111;
-color:white;
-text-align:center;
-padding:20px;
+@media (max-width: 768px) {
+  .top-bar { flex-direction: column; gap: 15px; }
+  nav ul { flex-wrap: wrap; justify-content: center; }
+  .hero-content h1 { font-size: 28px; }
+  .slider { height: 60vh; }
 }
-
-/* WHATSAPP */
-
-.whatsapp{
-position:fixed;
-right:20px;
-bottom:20px;
-width:75px;
-height:75px;
-background:#25D366;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-text-decoration:none;
-font-size:38px;
-box-shadow:0 5px 15px rgba(0,0,0,.25);
-z-index:999;
-}
-
-/* TABLET */
-
-@media screen and (max-width:1024px){
-
-.hero h1{
-font-size:40px;
-}
-
-.hero p{
-font-size:18px;
-}
-
-.slider{
-height:65vh;
-}
-
-}
-
-/* CELULAR */
-
-@media screen and (max-width:768px){
-
-header h2{
-font-size:20px;
-}
-
-.slider{
-height:50vh;
-}
-
-.hero{
-width:95%;
-}
-
-.hero h1{
-font-size:28px;
-line-height:1.2;
-}
-
-.hero p{
-font-size:15px;
-}
-
-section{
-padding:40px 5%;
-}
-
-.titulo{
-font-size:28px;
-}
-
-.presentacion{
-padding:20px;
-font-size:16px;
-}
-
-.servicios{
-grid-template-columns:1fr;
-}
-
-.galeria{
-grid-template-columns:1fr;
-}
-
-.contacto p{
-font-size:16px;
-}
-
-.whatsapp{
-width:60px;
-height:60px;
-font-size:28px;
-}
-
-}
-
-/* CELULAR PEQUEÑO */
-
-@media screen and (max-width:480px){
-
-.hero h1{
-font-size:22px;
-}
-
-.hero p{
-font-size:13px;
-}
-
-.slider{
-height:45vh;
-}
-
-header h2{
-font-size:16px;
-}
-
-}
-
 </style>
 </head>
-
 <body>
 
 <header>
-<h2>📡 Servicios en Geomática & Ingeniería</h2>
+  <div class="top-bar">
+    <div class="logo">📡 Consultoría Multidisciplinaria & Geomática</div>
+    <nav>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li class="dropdown">
+          <a href="#servicios" onclick="filtrarConScroll('todos', event)">Servicios ▾</a>
+          <div class="dropdown-menu">
+            <a href="#servicios" onclick="filtrarConScroll('geomatica', event)">Geomática & Topografía</a>
+            <a href="#servicios" onclick="filtrarConScroll('civil', event)">Ingeniería Civil</a>
+            <a href="#servicios" onclick="filtrarConScroll('arqueologia', event)">Arqueología & Patrimonio</a>
+            <a href="#servicios" onclick="filtrarConScroll('ambiental', event)">Ingeniería Ambiental</a>
+            <a href="#servicios" onclick="filtrarConScroll('industrial', event)">Ingeniería Industrial</a>
+          </div>
+        </li>
+        <li><a href="#equipo">Equipo</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
 
-<!-- SLIDER -->
-
-<div class="slider">
-
-<div class="slide active" style="background-image:url('DEM.jpg');"></div>
-
-<div class="slide" style="background-image:url('ORTOFOTO.jpg');"></div>
-
-<div class="slide" style="background-image:url('LOGRO.jpeg');"></div>
-
-<div class="slide" style="background-image:url('LOGRO2.jpeg');"></div>
-
-<div class="slide" style="background-image:url('LOGRO3.jpeg');"></div>
-
-<div class="slide" style="background-image:url('PRESENTACION1.jpeg');"></div>
-
-<div class="slide" style="background-image:url('PRESENTACION3.jpeg');"></div>
-
-<div class="slide" style="background-image:url('ENTREGA.jpeg');"></div>
-
-<div class="slide" style="background-image:url('ENTREGA1.jpeg');"></div>
-
-<div class="slide" style="background-image:url('ENTREGA2.jpeg');"></div>
-
-<div class="capa"></div>
-
-<div class="hero">
-
-<h1>SERVICIOS EN GEOMÁTICA & INGENIERÍA</h1>
-
-<p>
-Topografía • GNSS • Geodesia • Cartografía • GIS • Fotogrametría UAV
-</p>
-
+<!-- HERO SLIDER -->
+<div class="slider" id="inicio">
+  <div class="slide active" style="background-image:url('DEM.jpg');"></div>
+  <div class="slide" style="background-image:url('ORTOFOTO.jpg');"></div>
+  <div class="slide" style="background-image:url('LOGRO.jpeg');"></div>
+  <div class="overlay"></div>
+  
+  <div class="hero-content">
+    <h1>SOLUCIONES INTEGRALES EN INGENIERÍA & GEOMÁTICA</h1>
+    <p>Un equipo multidisciplinario especializado en proyectos topográficos, obras civiles, evaluación ambiental y arqueología cultural en todo el Perú.</p>
+    <a href="https://wa.me/51912616564" target="_blank" class="btn-cta">Cotizar Proyecto</a>
+  </div>
 </div>
 
-</div>
+<!-- PRESENTACIÓN DE EQUIPO -->
+<section id="equipo">
+  <div class="titulo-seccion">
+    <h2>Nuestro Equipo Multidisciplinario</h2>
+    <p style="color:var(--text-muted); margin-top:8px;">Especialistas unidos para brindar cobertura técnica de 360°</p>
+    <div class="linea"></div>
+  </div>
 
-<!-- PRESENTACION -->
+  <div class="equipo-grid">
+    <div class="equipo-card">
+      <div class="icon">🛰</div>
+      <h4>Geomática & Topografía</h4>
+      <p style="font-size:13px; color:var(--text-muted); margin-top:5px;">Captura y procesamiento de datos espaciales</p>
+    </div>
+    <div class="equipo-card">
+      <div class="icon">🏛</div>
+      <h4>Arqueología</h4>
+      <p style="font-size:13px; color:var(--text-muted); margin-top:5px;">Gestión de patrimonio y monitoreo arqueológico</p>
+    </div>
+    <div class="equipo-card">
+      <div class="icon">🏗</div>
+      <h4>Ingeniería Civil</h4>
+      <p style="font-size:13px; color:var(--text-muted); margin-top:5px;">Diseño, supervisión y control de infraestructura</p>
+    </div>
+    <div class="equipo-card">
+      <div class="icon">🌿</div>
+      <h4>Ingeniería Ambiental</h4>
+      <p style="font-size:13px; color:var(--text-muted); margin-top:5px;">Evaluación de impacto y sostenibilidad</p>
+    </div>
+    <div class="equipo-card">
+      <div class="icon">⚙</div>
+      <h4>Ingeniería Industrial</h4>
+      <p style="font-size:13px; color:var(--text-muted); margin-top:5px;">Optimización de procesos y seguridad</p>
+    </div>
+  </div>
+</section>
 
-<section>
+<!-- SERVICIOS CON FILTRO -->
+<section id="servicios">
+  <div class="titulo-seccion">
+    <h2>Catálogo de Servicios</h2>
+    <div class="linea"></div>
+  </div>
 
-<h2 class="titulo">Bienvenido</h2>
+  <!-- Botones para filtrar servicios -->
+  <div class="filtros">
+    <button class="btn-filtro active" data-cat="todos" onclick="filtrar('todos')">Todos</button>
+    <button class="btn-filtro" data-cat="geomatica" onclick="filtrar('geomatica')">Geomática & Topografía</button>
+    <button class="btn-filtro" data-cat="arqueologia" onclick="filtrar('arqueologia')">Arqueología</button>
+    <button class="btn-filtro" data-cat="civil" onclick="filtrar('civil')">Ing. Civil & Proyectos</button>
+    <button class="btn-filtro" data-cat="ambiental" onclick="filtrar('ambiental')">Ambiental</button>
+    <button class="btn-filtro" data-cat="industrial" onclick="filtrar('industrial')">Industrial</button>
+  </div>
 
-<div class="presentacion">
+  <div class="servicios-grid">
+    <!-- Servicio 1 -->
+    <div class="card-servicio geomatica">
+      <div class="card-body">
+        <span class="card-tag">Geomática</span>
+        <h3>📡 Fotogrametría & Drones</h3>
+        <ul>
+          <li>Levantamiento fotogramétrico con UAV.</li>
+          <li>Generación de Ortofotos de alta resolución.</li>
+          <li>Modelos Digitales de Terreno (MDT / DEM).</li>
+          <li>Nubes de puntos 3D.</li>
+        </ul>
+      </div>
+    </div>
 
-Hola, soy <b>Efraín Chuquizuta Ccente</b>.
+    <!-- Servicio 2 -->
+    <div class="card-servicio geomatica">
+      <div class="card-body">
+        <span class="card-tag">Geodesia</span>
+        <h3>🛰 Puntos Geodésicos & RTK</h3>
+        <ul>
+          <li>Monumentación de puntos geodésicos.</li>
+          <li>Posicionamiento GNSS (RTK y Estático).</li>
+          <li>Planos perimetrales y de ubicación.</li>
+          <li>Georreferenciación oficial.</li>
+        </ul>
+      </div>
+    </div>
 
-Brindo servicios especializados en Topografía, Geomática,
-Procesamiento GNSS, Cartografía Digital,
-Sistemas de Información Geográfica (GIS),
-Georreferenciación y Fotogrametría UAV.
+    <!-- Servicio 3 -->
+    <div class="card-servicio arqueologia">
+      <div class="card-body">
+        <span class="card-tag">Arqueología</span>
+        <h3>🏛 Patrimonio & Monitoreo</h3>
+        <ul>
+          <li>Planes de Monitoreo Arqueológico (PMA).</li>
+          <li>Evaluación Arqueológica de Terrenos (PEA).</li>
+          <li>Delimitación y fotogrametría de sitios arqueológicos.</li>
+          <li>Tramitación de CIRA ante el Ministerio de Cultura.</li>
+        </ul>
+      </div>
+    </div>
 
-Atendemos proyectos en todo el territorio nacional.
+    <!-- Servicio 4 -->
+    <div class="card-servicio civil">
+      <div class="card-body">
+        <span class="card-tag">Ingeniería Civil</span>
+        <h3>📐 Control de Obras & Canteras</h3>
+        <ul>
+          <li>Replanteo topográfico de infraestructura.</li>
+          <li>Cálculo de movimiento de tierras y cubación.</li>
+          <li>Supervisión técnica de obras civiles.</li>
+          <li>Levantamiento de infraestructura vial.</li>
+        </ul>
+      </div>
+    </div>
 
+    <!-- Servicio 5 -->
+    <div class="card-servicio ambiental">
+      <div class="card-body">
+        <span class="card-tag">Ambiental & GIS</span>
+        <h3>🌿 Evaluación & Cartografía GIS</h3>
+        <ul>
+          <li>Estudios de Impacto Ambiental (EIA).</li>
+          <li>Cartografía temática y ordenamiento territorial.</li>
+          <li>Análisis de datos espaciales y mapas GIS.</li>
+          <li>Planes de manejo de residuos y recursos.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Servicio 6 -->
+    <div class="card-servicio industrial">
+      <div class="card-body">
+        <span class="card-tag">Ingeniería Industrial</span>
+        <h3>⚙ Seguridad & Procesos</h3>
+        <ul>
+          <li>Planes de Seguridad y Salud en el Trabajo (SST).</li>
+          <li>Optimización de procesos operativos en campo.</li>
+          <li>Diseño e implementación de mapas de riesgo.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria">
+  <div class="titulo-seccion">
+    <h2>Galería de Proyectos</h2>
+    <div class="linea"></div>
+  </div>
+
+  <div class="galeria-grid">
+    <div class="galeria-item"><img src="GNSS.jpeg" alt="Puntos Geodésicos"></div>
+    <div class="galeria-item"><img src="DRON.jpeg" alt="Fotogrametría UAV"></div>
+    <div class="galeria-item"><img src="RTK.jpeg" alt="Levantamiento RTK"></div>
+    <div class="galeria-item"><img src="CAMPO.jpeg" alt="Trabajo en campo"></div>
+  </div>
+</section>
 </div>
 
 </section>
-
-<!-- SERVICIOS -->
-
-<section>
-
-<h2 class="titulo">Servicios Profesionales</h2>
-
-<div class="servicios">
-
-<div class="card">
-<h3>📡 Procesamiento GNSS</h3>
-<p>RTK, estático y postproceso.</p>
-</div>
-
-<div class="card">
-<h3>📐 Topografía</h3>
-<p>Levantamientos y replanteos.</p>
-</div>
-
-<div class="card">
-<h3>🛰 Geodesia</h3>
-<p>Control geodésico y posicionamiento.</p>
-</div>
-
-<div class="card">
-<h3>🚁 Fotogrametría UAV</h3>
-<p>Ortofotos y modelos digitales.</p>
-</div>
-
-<div class="card">
-<h3>🗺 Cartografía</h3>
-<p>Mapas y planos temáticos.</p>
-</div>
-
-<div class="card">
-<h3>🌎 GIS</h3>
-<p>Análisis y gestión de información espacial.</p>
-</div>
-
-</div>
-
-</section>
-
-<!-- GALERIA -->
-
-<section>
-
-<h2 class="titulo">Galería de Experiencia en Campo</h2>
-
-<div class="galeria">
-
-<img src="GNSS.jpeg" alt="">
-<img src="DRON.jpeg" alt="">
-<img src="RTK.jpeg" alt="">
-CAMPO.jpeg
-<img 3.jpeg
-<img src="CAMPO4.jpeg" alt=".jpeg" alt="">
-<img src="CAMPO6.jpeg" alt="">
-
-</div>
-
-</section>
-
 <!-- CONTACTO -->
-
-<section>
-
-<div class="contacto">
-
-<h2>Contacto</h2>
-
-<p>👤 Efraín Chuquizuta Ccente</p>
-
-<p>📞 912 616 564</p>
-
-<p>🇵🇪 Cobertura Nacional</p>
-
-<p>
-📡 Topografía • GNSS • Geodesia • GIS • Cartografía • Fotogrametría UAV
-</p>
-
-</div>
-
+<section id="contacto">
+  <div class="contacto-box">
+    <h2>¿Necesitas asesoría en tu proyecto?</h2>
+    <p style="margin: 15px 0;">Contáctanos para coordinar servicios multidisciplinarios en cualquier punto del país.</p>
+    <p><b>Efraín Chuquizuta Ccente</b> | Cobertura Nacional</p>
+    <p style="font-size:22px; font-weight:700; margin-top:10px;">📞 912 616 564</p>
+  </div>
 </section>
 
 <footer>
-© 2026 Servicios en Geomática & Ingeniería
+  © 2026 Consultoría Multidisciplinaria en Ingeniería, Geomática & Arqueología.
 </footer>
 
-<a class="whatsapp"
-href="https://wa.me/51912616564"
-target="_blank">
-
-💬
-
+<!-- WHATSAPP FLOTANTE -->
+<a class="whatsapp" href="https://wa.me/51912616564" target="_blank" aria-label="Contacto por WhatsApp">
+  <svg viewBox="0 0 32 32">
+    <path d="M16 2a13 13 0 0 0-11.25 19.5L3 29l7.71-1.68A13 13 0 1 0 16 2zm0 23.8a10.74 10.74 0 0 1-5.48-1.5l-.39-.23-4.57 1 1-4.46-.26-.41A10.8 10.8 0 1 1 16 25.8z"/>
+    <path d="M22.09 18.66c-.33-.16-1.96-.97-2.27-1.08s-.53-.16-.76.16-.88 1.08-1.08 1.31-.4.25-.73.08a9.23 9.23 0 0 1-2.71-1.68 10.2 10.2 0 0 1-1.88-2.34c-.2-.33 0-.5.15-.66s.33-.39.5-.58a2.27 2.27 0 0 0 .33-.55.61.61 0 0 0 0-.58c-.08-.16-.76-1.83-1.05-2.51s-.56-.57-.76-.58h-.65a1.25 1.25 0 0 0-.91.42 3.82 3.82 0 0 0-1.2 2.84 6.66 6.66 0 0 0 1.39 3.53 15.22 15.22 0 0 0 5.86 5.17c2.28 1 2.74.8 3.23.75a2.76 2.76 0 0 0 1.83-1.29 2.25 2.25 0 0 0 .16-1.29c-.08-.13-.32-.21-.65-.37z"/>
+  </svg>
 </a>
 
 <script>
-
-let slides=document.querySelectorAll('.slide');
-let actual=0;
+// Script para el Slider Hero
+let slides = document.querySelectorAll('.slide');
+let actual = 0;
 
 setInterval(function(){
+  slides[actual].classList.remove('active');
+  actual = (actual + 1) % slides.length;
+  slides[actual].classList.add('active');
+}, 4000);
 
-slides[actual].classList.remove('active');
+// Función para filtrar las tarjetas en pantalla
+function filtrar(categoria) {
+  let tarjetas = document.querySelectorAll('.card-servicio');
+  let botones = document.querySelectorAll('.btn-filtro');
 
-actual++;
+  // Actualizar estilo del botón activo
+  botones.forEach(btn => {
+    if (btn.getAttribute('data-cat') === categoria) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+  });
 
-if(actual>=slides.length){
-actual=0;
+  // Ocultar / Mostrar tarjetas
+  tarjetas.forEach(card => {
+    if (categoria === 'todos' || card.classList.contains(categoria)) {
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  });
 }
 
-slides[actual].classList.add('active');
-
-},3500);
-
+// Función que se activa desde el menú desplegable superior
+function filtrarConScroll(categoria, evento) {
+  evento.preventDefault();
+  
+  // 1. Filtrar las tarjetas correspondientes
+  filtrar(categoria);
+  
+  // 2. Hacer desplazado suave hacia la sección de servicios
+  document.getElementById('servicios').scrollIntoView({ behavior: 'smooth' });
+}
 </script>
 
 </body>
